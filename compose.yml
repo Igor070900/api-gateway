@@ -1,0 +1,17 @@
+services:
+  api-gateway:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: api-gateway-app
+    ports:
+      - "8081:8081"
+    environment:
+      EUREKA_SERVER_URL: http://eureka-server:8761/eureka/
+    networks:
+      - shared-services
+    restart: unless-stopped
+
+networks:
+  shared-services:
+    external: true
